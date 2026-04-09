@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calcula y gana</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #0a192f;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        max-width: 500px;
+        margin: auto;
+        background: #112240;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    input {
+        padding: 10px;
+        width: 80%;
+        margin: 10px 0;
+    }
+    button {
+        padding: 10px;
+        background: #1e90ff;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🧮 Calcula y gana</h1>
+
+<div class="container">
+    <h2 id="question"></h2>
+    <input type="number" id="answer" placeholder="Escribe tu respuesta">
+    <br>
+    <button onclick="check()">Responder</button>
+    <h3 id="result"></h3>
+</div>
+
+<script>
+const quiz = [
+    {q: "Si x=2 en y=3x, ¿cuánto vale y?", a: 6},
+    {q: "Si x=5 en y=x+4, ¿cuánto vale y?", a: 9},
+    {q: "Si x=3 en y=x², ¿cuánto vale y?", a: 9},
+    {q: "Si x=4 en y=2x+1, ¿cuánto vale y?", a: 9},
+    {q: "Si x=1 en y=5x, ¿cuánto vale y?", a: 5}
+];
+
+let current = 0;
+let score = 0;
+
+function load(){
+    document.getElementById("result").innerText = "";
+    document.getElementById("answer").value = "";
+    document.getElementById("question").innerText = quiz[current].q;
+}
+
+function check(){
+    let user = document.getElementById("answer").value;
+
+    if(user == quiz[current].a){
+        score++;
+        document.getElementById("result").innerText = "✅ Correcto";
+    } else {
+        document.getElementById("result").innerText = "❌ Incorrecto";
+    }
+
+    current++;
+
+    setTimeout(()=>{
+        if(current < quiz.length){
+            load();
+        } else {
+            document.getElementById("question").innerText = "Juego terminado";
+            document.getElementById("result").innerText = "Puntaje: " + score + "/5";
+        }
+    },1000);
+}
+
+load();
+</script>
+
+</body>
+</html>
